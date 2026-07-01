@@ -1,0 +1,53 @@
+import { NextRequest, NextResponse } from "next/server";
+import { createServerClient, type CookieOptions } from "@supabase/ssr";
+
+// Kill switch for the admin panel. Set ADMIN_ENABLED=true in the environment
+// (e.g. Vercel project settings) to bring it back online — no code changes needed.
+const ADMIN_ENABLED = process.env.ADMIN_ENABLED === "true";
+
+export async function middleware(request: NextRequest) {
+  const path = request.nextUrl.pathname;
+
+  if (path.startsWith("/admin") && !ADMIN_ENABLED) {
+    return NextResponse.redirect(new URL("/", request.url));
+  }
+
+  let response = NextResponse.next({ request });
+
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: {
+        getAll()             { return request.cookies.getAll(); },
+        setAll(cookiesToSet: { name: string; value: string; options: CookieOptions }[]) {
+          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
+          response = NextResponse.next({ request });
+          cookiesToSet.forEach(({ name, value, options }) =>
+            response.cookies.set(name, value, options)
+          );
+        },
+      },
+    }
+  );
+
+  const { data: { user } } = await supabase.auth.getUser();
+
+  // Protect all /admin routes except /admin/login
+  if (path.startsWith("/admin") && path !== "/admin/login") {
+    if (!user) {
+      return NextResponse.redirect(new URL("/admin/login", request.url));
+    }
+  }
+
+  // Redirect logged-in users away from /admin/login
+  if (path === "/admin/login" && user) {
+    return NextResponse.redirect(new URL("/admin", request.url));
+  }
+
+  return response;
+}
+
+export const config = {
+  matcher: ["/admin/:path*"],
+};

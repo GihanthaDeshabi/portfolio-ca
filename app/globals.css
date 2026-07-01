@@ -1,0 +1,239 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Google Fonts loaded via next/font in layout.tsx ─── */
+
+/* ─── CSS custom properties ─── */
+:root {
+  --cream:          #FAF7F1;
+  --cream-alt:      #F2EDE3;
+  --white:          #FFFFFF;
+  --sage:           #6B7F5E;
+  --sage-btn:       #56684A;
+  --sage-dark:      #3F4A35;
+  --sage-tint:      #EEF2E7;
+  --lavender:       #9683B8;
+  --lavender-light: #B7A6D9;
+  --lavender-dark:  #6F5A96;
+  --lavender-tint:  #F1EBFA;
+  --lavender-band:  #EFE8F7;
+  --lavender-text:  #7C64A8;
+  --values-bg:      #7C8F6E;
+  --gold:           #BE9A4E;
+  --ink-dark:       #211F19;
+  --ink-body:       #5F5A4E;
+  --ink-muted:      #9C9488;
+  --line:           #E4DED2;
+  --line-light:     #EFEAE0;
+  --shadow-card:    0 2px 8px rgba(33,31,25,0.04), 0 12px 32px rgba(33,31,25,0.06);
+  --shadow-hover:   0 8px 16px rgba(33,31,25,0.06), 0 24px 56px rgba(33,31,25,0.12);
+  --ease-premium:   cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─── Base reset ─── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  background-color: var(--cream);
+  color: var(--ink-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, video {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--lavender-tint);
+  color: var(--ink-dark);
+}
+
+/* ─── Typography base ─── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-fraunces), Georgia, serif;
+  color: var(--ink-dark);
+  line-height: 1.1;
+}
+
+/* ─── Utility: eyebrow label ─── */
+@layer components {
+
+  .eyebrow {
+    @apply block text-[11px] font-semibold tracking-[0.2em] uppercase;
+    color: var(--lavender-text);
+  }
+
+  .gold-rule {
+    @apply block w-11 h-0.5;
+    background: var(--gold);
+  }
+
+  /* ── Buttons ── */
+  .btn {
+    @apply inline-flex items-center gap-2 px-6 py-3
+           text-[12px] font-semibold tracking-[0.07em] uppercase
+           border border-transparent cursor-pointer;
+    transition: transform 0.45s var(--ease-premium), box-shadow 0.45s var(--ease-premium), background-color 0.3s ease;
+  }
+  .btn:hover  { transform: translateY(-3px); }
+  .btn:active { transform: translateY(-1px) scale(0.98); }
+
+  .btn-sage {
+    background: var(--sage-btn);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(86,104,74,0.25);
+  }
+  .btn-sage:hover {
+    background: var(--sage-dark);
+    box-shadow: 0 14px 32px rgba(86,104,74,0.32);
+  }
+
+  .btn-lavender {
+    background: var(--lavender);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(150,131,184,0.28);
+  }
+  .btn-lavender:hover {
+    background: var(--lavender-dark);
+    box-shadow: 0 14px 32px rgba(150,131,184,0.36);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--ink-dark);
+    border-color: var(--line);
+  }
+  .btn-outline:hover {
+    border-color: var(--ink-muted);
+    background: rgba(33,31,25,0.02);
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--line-light);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.5s var(--ease-premium), box-shadow 0.5s var(--ease-premium), border-color 0.5s ease;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--line);
+  }
+
+  /* ── Section padding ── */
+  .section-pad {
+    @apply py-20 md:py-28;
+  }
+
+  /* ── Container ── */
+  .site-container {
+    @apply mx-auto max-w-[1400px] px-8 md:px-10;
+  }
+
+  /* ── Reveal animation ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.9s var(--ease-premium), transform 0.9s var(--ease-premium);
+    will-change: transform, opacity;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-d1 { transition-delay: 0.10s; }
+  .reveal-d2 { transition-delay: 0.20s; }
+  .reveal-d3 { transition-delay: 0.30s; }
+
+  /* ── View project small button ── */
+  .view-btn {
+    @apply inline-flex items-center gap-2 px-4 py-2
+           text-[11px] font-semibold tracking-[0.07em] uppercase
+           border transition-all duration-300;
+    border-color: var(--line);
+    color: var(--ink-dark);
+  }
+  .view-btn:hover {
+    border-color: var(--sage);
+    color: var(--sage-dark);
+    background: var(--sage-tint);
+  }
+  .view-btn:hover .arr { transform: translateX(3px); }
+
+  .arr {
+    display: inline-block;
+    transition: transform 0.3s var(--ease-premium);
+  }
+
+  /* ── Admin sidebar ── */
+  .admin-sidebar {
+    @apply fixed left-0 top-0 h-full w-60 flex flex-col;
+    background: var(--ink-dark);
+  }
+
+  /* ── Skill circle ── */
+  .skill-circle {
+    @apply flex items-center justify-center w-16 h-16;
+    border: 1.5px solid rgba(150,131,184,0.3);
+    background: rgba(255,255,255,0.7);
+    transition: all 0.4s var(--ease-premium);
+  }
+  .skill-col:hover .skill-circle {
+    background: var(--sage-btn);
+    border-color: var(--sage-btn);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 24px rgba(86,104,74,0.28);
+  }
+  .skill-col:hover .skill-circle svg {
+    stroke: #fff;
+  }
+
+  /* ── Input base ── */
+  .input-base {
+    @apply w-full border px-4 py-3 text-sm font-normal
+           outline-none transition-all duration-300;
+    border-color: var(--line);
+    background: var(--white);
+    color: var(--ink-dark);
+  }
+  .input-base:focus {
+    border-color: var(--lavender);
+    box-shadow: 0 0 0 3px var(--lavender-tint);
+  }
+  .input-base::placeholder {
+    color: var(--ink-muted);
+  }
+
+}
+
+/* ─── Scrollbar (Webkit) ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--line); }
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { transition: none !important; }
+  .btn    { transition: none !important; }
+  .card   { transition: none !important; }
+}
